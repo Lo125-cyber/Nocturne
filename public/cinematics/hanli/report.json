@@ -1,0 +1,31 @@
+{
+  "model_used": "finetuned",
+  "training_steps": 1500,
+  "finetuned_psnr": 40.16810616850853,
+  "pretrained_psnr": 38.525016486644745,
+  "bicubic_psnr": 39.26104328036308,
+  "dataset": [
+    {
+      "name": "Sintel.2010.1080p.mkv",
+      "size": 242972205,
+      "split": "train",
+      "start": 60,
+      "seconds": 540
+    },
+    {
+      "name": "Sintel.2010.1080p.mkv",
+      "size": 242972205,
+      "split": "val",
+      "start": 660,
+      "seconds": 120
+    }
+  ],
+  "video": {
+    "width": 3840,
+    "height": 2160,
+    "avg_frame_rate": "30/1",
+    "duration": "8.500000",
+    "nb_frames": "255"
+  },
+  "note": "Framewise x4 super-resolution; not native 4K; no temporal model or FPS interpolation."
+}
