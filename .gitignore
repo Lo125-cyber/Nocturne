@@ -1,5 +1,6 @@
+
 # Logs
-logs
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
@@ -7,31 +8,60 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
+# Node.js and build output
+node_modules/
+dist/
+dist-ssr/
 *.local
 
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
-.idea
+.idea/
 .DS_Store
+Thumbs.db
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
 
-# Local AI runtime
+# Python environments
 .venv/
+venv/
 __pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Local cache and temporary files
+.cache/
+.tmp/
+temp/
+*.tmp
+
+# Local AI runtime
 ai_backend/jobs/
 
-# AI assets and secrets stay on the local AI machine
-ai_backend/models/*.pth
+# AI model weights
+*.pth
+*.pt
+*.safetensors
+*.ckpt
+*.onnx
+
+# Local source assets
 tools/source/
+
+# Local archives and patches
+*.zip
+*.rar
+*.7z
+
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
+
+# Deployment
 .vercel/

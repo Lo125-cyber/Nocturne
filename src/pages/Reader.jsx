@@ -26,7 +26,7 @@ export default function Reader({ novel, onExit }) {
   const makeAIClip = (job) => ({id:++sequence.current, ai:true, name:`AI · ${job.name}`, url:job.video, poster:job.poster, final:job.final, start:0, duration:job.report.output.duration});
   const config = useMemo(() => ({...getCinematicConfig(novel), ...(custom ? {
     video: custom.url, clipStart: custom.start, duration: custom.duration, custom: true,
-    preserveDetail: true, ...(custom.ai ? {aiProcessed:true, poster:custom.poster, finalPoster:custom.final, effectGain:0.30} : {finalPoster:null}),
+    preserveDetail: true, sourceClip: false, ...(custom.ai ? {aiProcessed:true, poster:custom.poster, finalPoster:custom.final, effectGain:0.30} : {aiProcessed:false, poster:null, finalPoster:null}),
   } : {})}), [novel, custom]);
   useEffect(() => () => { if (custom?.url?.startsWith("blob:")) URL.revokeObjectURL(custom.url); }, [custom]);
   useEffect(() => {

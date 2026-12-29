@@ -13,6 +13,8 @@ export default function ClipStudio({ onApply, onReset, custom, novelId, onApplyA
   const [duration, setDuration] = useState(8);
   const [error, setError] = useState('');
   const preview = useRef(null);
+  const seekTimer = useRef(null);
+  useEffect(() => () => clearTimeout(seekTimer.current), [url, open]);
   useEffect(() => {
     if (!file) { setUrl(null); return; }
     const next = URL.createObjectURL(file);
@@ -22,6 +24,8 @@ export default function ClipStudio({ onApply, onReset, custom, novelId, onApplyA
   const choose = (event) => {
     const next = event.target.files?.[0];
     if (!next) return;
+    clearTimeout(seekTimer.current);
+    preview.current?.pause();
     setError(''); setLength(0); setStart(0); setDuration(8);
     if (!/\.(mp4|webm|mov|mkv)$/i.test(next.name)) {
       setError('Vui lòng chọn MP4, WebM, MOV hoặc MKV.'); setFile(null); return;
@@ -35,7 +39,9 @@ export default function ClipStudio({ onApply, onReset, custom, novelId, onApplyA
   };
   const seek = (value) => {
     setStart(value);
-    if (preview.current) { preview.current.pause(); preview.current.currentTime = value; }
+    clearTimeout(seekTimer.current);
+    preview.current?.pause();
+    seekTimer.current = setTimeout(() => { if (preview.current?.readyState >= 1) preview.current.currentTime = value; }, 180);
   };
   const setWindow = (seconds) => {
     setDuration(seconds); seek(Math.min(start, Math.max(0, length - seconds)));
@@ -51,9 +57,9 @@ export default function ClipStudio({ onApply, onReset, custom, novelId, onApplyA
         <div className="nc-studio-range"><label>Điểm bắt đầu <strong>{format(start)}</strong><input aria-label="Điểm bắt đầu" type="range" min="0" max={Math.max(0,length-duration)} step="0.1" value={start} onChange={e=>seek(Number(e.target.value))}/></label>
         <label>Thời lượng <strong>{duration.toFixed(1)} giây</strong><input aria-label="Thời lượng" type="range" min="5" max={Math.min(9,length)} step="0.1" value={duration} onChange={e=>setWindow(Number(e.target.value))}/></label></div>
         <p className="nc-studio-help">Đoạn phát: {format(start)} – {format(start+duration)}. Khung hình ở cuối đoạn được giữ làm nền đọc.</p>
-        <div className="nc-studio-actions"><button className="nc-quiet" onClick={() => { if (preview.current) {preview.current.pause(); preview.current.currentTime = Math.max(start,start+duration-.05);} }}>Xem khung hình cuối</button><button className="nc-quiet nc-studio-primary" onClick={() => onApply({file,start,duration})}>Dùng video gốc (không AI) ↗</button></div>
+        <div className="nc-studio-actions"><button className="nc-quiet" onClick={() => { clearTimeout(seekTimer.current); if (preview.current) {preview.current.pause(); preview.current.currentTime = Math.max(start,start+duration-.05);} }}>Xem khung hình cuối</button><button className="nc-quiet nc-studio-primary" onClick={() => {clearTimeout(seekTimer.current); preview.current?.pause(); onApply({file,start,duration});}}>Dùng video gốc (không AI) ↗</button></div>
       </>}
-      {AI_STUDIO_ENABLED ? <AIVideoStudio file={file} start={start} duration={duration} novelId={novelId} onApply={onApplyAI} disabled={length < 5}/> : <p className="nc-studio-help">AI Video Studio chỉ khả dụng trong bản chạy local. Bản online vẫn phát cinematic 4K đã xử lý và cho phép chọn video gốc.</p>}
+      {AI_STUDIO_ENABLED ? <AIVideoStudio file={file} start={start} duration={duration} novelId={novelId} onApply={onApplyAI} disabled={length < 5}/> : <p className="nc-studio-help">Chế độ video gốc đang bật. Không cần AI Backend.</p>}
     </div>}
     {custom && <button className="nc-quiet nc-studio-reset" onClick={onReset}>Khôi phục cinematic mặc định</button>}
   </section>;

@@ -1,18 +1,18 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
-
 :root {
-  font-family: 'Inter', sans-serif;
+  --font-ui: Arial, "Segoe UI", sans-serif;
+--font-reading: "Times New Roman", Arial, serif;
+  font-family: var(--font-ui);
 
   color: #e9e3d6;
   background: #080909;
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  font-synthesis: weight style;
+  text-rendering: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  font-optical-sizing: auto;
+  font-optical-sizing: none;
 
   --gold: #c9a45c;
   --gold-light: #e2c27f;

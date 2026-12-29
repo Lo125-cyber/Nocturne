@@ -1,5 +1,5 @@
 // Local development only; production builds do not contact a local GPU.
-export const AI_STUDIO_ENABLED = import.meta.env.DEV;
+export const AI_STUDIO_ENABLED = false;
 const prefix = '/api/ai';
 async function request(path, options = {}) {
   const response = await fetch(`${prefix}${path}`, { ...options, cache: 'no-store' });

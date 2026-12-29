@@ -5,9 +5,9 @@ const asset = (folder, file) => `${base}cinematics/${folder}/${file}`;
 
 export const cinematicConfig = {
   'han-li': {
-    title: 'Kiếm trận khai mở', subtitle: 'HÀN LẬP · PHÀM NHÂN TU TIÊN', duration: 8.5,
+    title: 'Kiếm trận khai mở', subtitle: 'HÀN LẬP · PHÀM NHÂN TU TIÊN', duration: 7.766667,
     video: asset('hanli', 'intro.mp4'), poster: asset('hanli', 'poster.jpg'),
-    finalPoster: asset('hanli', 'final.jpg'), sourceClip: true, preserveDetail: true, effectGain: 0.30,
+    finalPoster: asset('hanli', 'final.jpg'), sourceClip: true, preserveDetail: true, effectGain: 0, nativePlayback: true,
     colors: ['#8de6a1', '#f7d486', '#d8ffcd'], mode: 'converge', stages: ['Kiếm trận khai mở', 'Linh lực giao phong', 'Vòng xoáy linh lực'], position: 'center',
   },
   'wang-lin': {
